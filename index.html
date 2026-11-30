@@ -1,35 +1,276 @@
-A
-AXIOM AI
-DEVELOPER CONSOLE
-＋ New conversation
-WORKSPACE
-◈
-AI Chat
-⌘
-Build Center
-◉
-System status
-Z
-Zwick
-Personal workspace
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d19">
+<title>Axiom Console — Security & Utility Dashboard</title>
+<style>
+:root{
+  --bg:#080d19;--panel:#101a2b;--panel2:#142139;--line:rgba(151,180,224,.14);
+  --text:#eaf2ff;--muted:#8ea2c2;--blue:#62a8ff;--cyan:#55e2df;--green:#55d6a0;
+  --yellow:#ffcc70;--red:#ff7185;--shadow:0 18px 55px rgba(0,0,0,.28);--radius:18px;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1000px 650px at 85% -10%,rgba(48,105,190,.2),transparent 60%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{display:grid;grid-template-columns:258px 1fr;min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;padding:22px 16px;border-right:1px solid var(--line);background:rgba(9,15,28,.86);backdrop-filter:blur(18px);display:flex;flex-direction:column;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;padding:5px 8px 24px}
+.brand-mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,#70b5ff,#746cff);display:grid;place-items:center;color:#06101f;font-weight:900;font-size:18px;box-shadow:0 8px 24px #387de955}
+.brand strong{font-size:15px;letter-spacing:.12em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em;margin-top:2px}
+.nav-label{font-size:10px;letter-spacing:.16em;color:#667b9d;padding:15px 10px 7px;font-weight:800}
+.nav{display:grid;gap:5px}
+.nav button{border:1px solid transparent;background:transparent;color:#9eb0cd;text-align:left;padding:11px 12px;border-radius:12px;display:flex;align-items:center;gap:11px;transition:.2s}
+.nav button:hover{background:#17243a;color:#fff}.nav button.active{background:linear-gradient(100deg,#1c3557,#182942);border-color:#4e91e655;color:#fff;box-shadow:inset 3px 0 #6eafff}
+.nav .ico{width:20px;text-align:center;font-size:16px}
+.side-bottom{margin-top:auto}.system-card{padding:13px;border:1px solid var(--line);background:#111d30;border-radius:14px}
+.status-line{display:flex;align-items:center;gap:8px;color:#b6c7e1;font-size:12px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #55d6a0}
+.system-card p{margin:8px 0 0;color:var(--muted);font-size:11px}
+main{min-width:0;padding:26px clamp(16px,3vw,42px) 50px;max-width:1600px;width:100%;margin:0 auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:27px}
+.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:.2em;font-weight:800}
+h1{font-size:clamp(23px,3vw,31px);margin:4px 0 0;letter-spacing:-.04em}
+.top-actions{display:flex;gap:9px;align-items:center}
+.pill{border:1px solid var(--line);background:#111c2e;color:#b9c9e2;border-radius:999px;padding:8px 12px;font-size:11px}
+.btn{border:1px solid #477ec8;background:linear-gradient(135deg,#367fd2,#5368d9);color:white;border-radius:11px;padding:10px 14px;font-weight:700;box-shadow:0 7px 18px #285da633;transition:.2s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.1)}.btn.secondary{background:#17263d;border-color:var(--line);box-shadow:none;color:#d5e4fa}.btn.danger{background:#3b1c2b;border-color:#8d4055;color:#ffb7c2}.btn.small{padding:7px 10px;font-size:11px}
+.page{display:none;animation:fade .22s ease}.page.active{display:block}@keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hero{padding:24px;border:1px solid #5d91d533;border-radius:22px;background:linear-gradient(115deg,rgba(43,93,153,.32),rgba(25,40,70,.7)),radial-gradient(400px 180px at 90% 0%,#4778ba33,transparent);box-shadow:var(--shadow);display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:18px}
+.hero h2{font-size:clamp(19px,2.5vw,26px);margin:5px 0 7px}.hero p{color:#a9bddb;max-width:620px;margin:0}
+.hero-orb{width:100px;height:100px;flex:0 0 100px;border-radius:50%;border:1px solid #70baff66;display:grid;place-items:center;background:radial-gradient(circle,#67b5ff33,#263e6533 65%,transparent 67%);font-size:34px;box-shadow:0 0 45px #4b9aff25}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-5{grid-column:span 5}.span-6{grid-column:span 6}.span-7{grid-column:span 7}.span-8{grid-column:span 8}.span-12{grid-column:span 12}
+.card{border:1px solid var(--line);background:linear-gradient(155deg,rgba(19,31,51,.96),rgba(13,23,39,.96));border-radius:var(--radius);padding:17px;box-shadow:0 10px 32px #00000016;min-width:0}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.card h3{font-size:13px;margin:0;letter-spacing:.01em}.muted{color:var(--muted)}.tiny{font-size:11px}
+.stat{font-size:27px;font-weight:800;letter-spacing:-.04em;margin:8px 0 2px}.stat-sub{font-size:11px;color:var(--muted)}
+.stat-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#243b5d;color:#8dc2ff}
+.progress{height:6px;background:#26354b;border-radius:99px;overflow:hidden;margin-top:12px}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:99px}
+.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tool{border:1px solid var(--line);background:#111e31;border-radius:15px;padding:15px;text-align:left;color:var(--text);transition:.2s;min-height:120px}
+.tool:hover{transform:translateY(-2px);border-color:#609fe877;background:#172944}
+.tool .tool-ico{font-size:20px;margin-bottom:9px}.tool strong{display:block;font-size:12px}.tool small{color:var(--muted);font-size:10px;display:block;margin-top:4px}
+.section-title{display:flex;align-items:end;justify-content:space-between;margin:25px 0 12px}.section-title h2{font-size:15px;margin:0}.section-title p{margin:3px 0 0;color:var(--muted);font-size:11px}
+.field{display:grid;gap:6px;margin:11px 0}.field label{font-size:11px;color:#a9bad5;font-weight:700}.field input,.field select,.field textarea,.search{width:100%;background:#0b1423;border:1px solid #293b56;border-radius:10px;padding:10px 11px;color:var(--text);outline:none}.field textarea{min-height:130px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus,.search:focus{border-color:#69aaff;box-shadow:0 0 0 3px #5aa1ff18}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row .btn{flex:0 0 auto}
+.output{background:#091321;border:1px solid #263951;border-radius:12px;padding:12px;min-height:72px;color:#b9d4f7;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:11px;min-width:440px}th,td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:left}th{color:#8fa6c8;font-weight:700}td{color:#d2def0}
+.tag{display:inline-flex;align-items:center;padding:3px 7px;border-radius:99px;font-size:9px;font-weight:800;background:#173b36;color:#75e0b4}.tag.warn{background:#3d3220;color:#ffd080}.tag.info{background:#1d3555;color:#8fc2ff}.tag.danger{background:#482332;color:#ff9bad}
+.log-list{display:grid;gap:8px}.log-item{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}.log-item:last-child{border:0}.log-time{font:10px ui-monospace;color:#6f86a9;white-space:nowrap}.log-text{font-size:11px;color:#c5d4e9}
+.chart{height:150px;display:flex;align-items:end;gap:7px;padding:12px 3px 0;border-bottom:1px solid var(--line)}.bar{flex:1;min-width:5px;border-radius:5px 5px 0 0;background:linear-gradient(0deg,#3e75c7,#65d9df);opacity:.85;position:relative}.bar span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:9px;color:#7287a8}
+.notice{border:1px solid #725b2c;background:#302918;color:#f3d79b;padding:11px 13px;border-radius:12px;font-size:11px;margin-bottom:14px}
+.empty{padding:24px;text-align:center;color:var(--muted);font-size:12px}
+.footer{margin-top:25px;color:#617696;font-size:10px;text-align:center}
+.mobile-menu{display:none}
+.toast{position:fixed;right:20px;bottom:20px;background:#1c3150;border:1px solid #5b91d2;color:#e9f4ff;padding:12px 16px;border-radius:12px;box-shadow:var(--shadow);z-index:20;opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s;font-size:12px}.toast.show{opacity:1;transform:none}
+@media(max-width:1050px){.span-3{grid-column:span 6}.tool-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){
+ .app{grid-template-columns:1fr}.sidebar{position:fixed;left:-275px;width:258px;transition:.25s;box-shadow:var(--shadow)}.sidebar.open{left:0}
+ main{padding:18px 14px 40px}.mobile-menu{display:inline-flex}.topbar{align-items:flex-start}.top-actions .pill{display:none}
+ .span-3,.span-4,.span-5,.span-6,.span-7,.span-8{grid-column:span 12}.hero{padding:18px}.hero-orb{width:68px;height:68px;flex-basis:68px;font-size:25px}.tool-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:420px){.tool-grid{grid-template-columns:1fr}.topbar{gap:8px}.btn{padding:9px 11px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">A</div><div><strong>AXIOM CONSOLE</strong><small>CONTROL CENTER / 01</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav" id="nav">
+    <button class="active" data-page="overview"><span class="ico">◈</span>Tổng quan</button>
+    <button data-page="game"><span class="ico">🎮</span>Game tools</button>
+    <button data-page="network"><span class="ico">⌁</span>Network monitor</button>
+    <button data-page="scanner"><span class="ico">⌕</span>Scanner & recon</button>
+    <button data-page="defense"><span class="ico">⬡</span>Automation & defense</button>
+    <button data-page="logs"><span class="ico">▤</span>Logs & anomaly</button>
+    <button data-page="keytest"><span class="ico">⌨</span>Key input tester</button>
+    <button data-page="settings"><span class="ico">⚙</span>Cài đặt</button>
+  </nav>
+  <div class="side-bottom">
+    <div class="system-card"><div class="status-line"><i class="dot"></i> Local workspace active</div><p>Chạy trực tiếp trên trình duyệt. Không gửi dữ liệu lên máy chủ.</p></div>
+  </div>
+</aside>
+<main>
+  <header class="topbar">
+    <div class="row" style="flex:initial;gap:10px">
+      <button class="btn secondary mobile-menu" id="menuBtn">☰</button>
+      <div><div class="eyebrow">AXIOM / PRIVATE WORKSPACE</div><h1 id="pageTitle">Tổng quan hệ thống</h1></div>
+    </div>
+    <div class="top-actions"><span class="pill">● LOCAL MODE</span><button class="btn secondary" id="quickLog">＋ Ghi log</button></div>
+  </header>
 
-AI Chat
-Your private developer workspace
+  <section class="page active" id="page-overview">
+    <div class="hero">
+      <div><div class="eyebrow">CONTROL CENTER</div><h2>Chào mừng đến Axiom Console.</h2><p>Một bảng điều khiển gọn cho tiện ích game, kiểm tra mạng, phân tích log và các công cụ bảo vệ thiết bị. Các chức năng bị giới hạn theo quyền của trình duyệt.</p><div class="row" style="margin-top:16px;flex:initial"><button class="btn" data-goto="network">Mở Network</button><button class="btn secondary" data-goto="logs">Phân tích log</button></div></div>
+      <div class="hero-orb">⌘</div>
+    </div>
+    <div class="grid">
+      <div class="card span-3"><div class="card-head"><h3>Workspace</h3><span class="stat-icon">◈</span></div><div class="stat">LOCAL</div><div class="stat-sub">Dữ liệu xử lý trong trình duyệt</div></div>
+      <div class="card span-3"><div class="card-head"><h3>Log entries</h3><span class="stat-icon">▤</span></div><div class="stat" id="statLogs">0</div><div class="stat-sub">Sự kiện đã ghi trong phiên</div></div>
+      <div class="card span-3"><div class="card-head"><h3>File checks</h3><span class="stat-icon">⌁</span></div><div class="stat" id="statFiles">0</div><div class="stat-sub">Tệp đã tạo checksum</div></div>
+      <div class="card span-3"><div class="card-head"><h3>Alerts</h3><span class="stat-icon">△</span></div><div class="stat" id="statAlerts">0</div><div class="stat-sub">Mẫu bất thường phát hiện</div></div>
+      <div class="card span-7"><div class="card-head"><h3>Hoạt động gần đây</h3><span class="tag info">LIVE SESSION</span></div><div class="log-list" id="recentLogs"><div class="empty">Chưa có hoạt động. Chạy một công cụ để bắt đầu.</div></div></div>
+      <div class="card span-5"><div class="card-head"><h3>Quick launch</h3><span class="muted tiny">Công cụ nhanh</span></div><div class="tool-grid">
+        <button class="tool" data-goto="scanner"><div class="tool-ico">⌕</div><strong>Kiểm tra domain</strong><small>Kiểm tra định dạng URL</small></button>
+        <button class="tool" data-goto="logs"><div class="tool-ico">▤</div><strong>Log analyzer</strong><small>Tìm lỗi và dấu hiệu bất thường</small></button>
+        <button class="tool" data-goto="defense"><div class="tool-ico">⬡</div><strong>File integrity</strong><small>Tạo SHA-256 cho tệp</small></button>
+        <button class="tool" data-goto="keytest"><div class="tool-ico">⌨</div><strong>Input tester</strong><small>Thử phím trong ô riêng</small></button>
+      </div></div>
+    </div>
+  </section>
 
-SYSTEM ONLINE
-BACKEND API URL (the Node.js server from the full source ZIP) http://localhost:3000
-This single HTML file is the interface. For live AI replies and real IPA / dylib / APK builds, run the backend server and enter its address here. Provider API keys belong on the backend, never in this HTML file.
-MULTI-MODEL INTELLIGENCE
-What are we building today?
-Ask, create, debug, and ship with Axiom AI.
-PROVIDER
-OpenAIGoogle GeminiAnthropic Claude
-MODEL
-gpt-4o-minigpt-4oo3-mini
-✳
-Axiom is ready.
-Connect your backend, choose a model, and send a message.
-Review generated code before running it.
-↑
-AXIOM AI • BUILT FOR CREATORS
-SINGLE-FILE UI
+  <section class="page" id="page-game">
+    <div class="notice">Các tiện ích game ở đây là bảng cấu hình và ghi chú cá nhân. Trang web không can thiệp bộ nhớ game, không inject mã, không tự động hóa gian lận hoặc vượt cơ chế bảo vệ.</div>
+    <div class="grid">
+      <div class="card span-6"><div class="card-head"><h3>Game profile</h3><span class="tag info">LOCAL</span></div>
+        <div class="field"><label>Tên game / ứng dụng</label><input id="gameName" placeholder="Ví dụ: 8 Ball Pool"></div>
+        <div class="field"><label>Ghi chú cấu hình</label><textarea id="gameNotes" placeholder="Lưu thiết lập, phím tắt hoặc ghi chú của bạn..."></textarea></div>
+        <button class="btn" id="saveGame">Lưu profile</button>
+      </div>
+      <div class="card span-6"><div class="card-head"><h3>Game utility launcher</h3><span class="muted tiny">Chọn công cụ</span></div><div class="tool-grid">
+        <button class="tool" data-goto="keytest"><div class="tool-ico">⌨</div><strong>Key binding tester</strong><small>Thử phím điều khiển trong ô riêng</small></button>
+        <button class="tool" data-goto="logs"><div class="tool-ico">▤</div><strong>Session notes</strong><small>Phân tích log phiên chơi đã xuất</small></button>
+        <button class="tool" data-goto="defense"><div class="tool-ico">◉</div><strong>File checksum</strong><small>Kiểm tra tính toàn vẹn file</small></button>
+      </div><p class="muted tiny" style="margin-top:14px">Profile được lưu trong localStorage của trình duyệt trên thiết bị này.</p></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-network">
+    <div class="notice">Trình duyệt không cung cấp quyền đọc gói tin, quét cổng TCP tùy ý hoặc xem lưu lượng của ứng dụng khác. Màn hình này chỉ hiển thị thông tin kết nối mà trình duyệt cho phép.</div>
+    <div class="grid">
+      <div class="card span-4"><div class="card-head"><h3>Network status</h3><span class="stat-icon">⌁</span></div><div class="stat" id="netStatus">—</div><div class="stat-sub" id="netType">Đang kiểm tra...</div><div class="progress"><i id="netBar" style="width:65%"></i></div><button class="btn secondary small" style="margin-top:14px" id="refreshNet">Làm mới trạng thái</button></div>
+      <div class="card span-4"><div class="card-head"><h3>Browser online</h3><span class="stat-icon">◎</span></div><div class="stat" id="onlineState">—</div><div class="stat-sub">navigator.onLine</div></div>
+      <div class="card span-4"><div class="card-head"><h3>Connection hint</h3><span class="stat-icon">◷</span></div><div class="stat" id="connectionHint">N/A</div><div class="stat-sub">Thông tin do trình duyệt cung cấp</div></div>
+      <div class="card span-12"><div class="card-head"><h3>Latency check</h3><span class="tag warn">OPTIONAL / PUBLIC ENDPOINT</span></div><p class="muted tiny">Đo thời gian tải một tài nguyên công khai; kết quả phụ thuộc mạng, cache và chính sách CORS.</p><div class="row"><button class="btn" id="latencyBtn">Đo độ trễ</button><div class="output" id="latencyOut">Chưa chạy phép đo.</div></div></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-scanner">
+    <div class="notice">Các thao tác kiểm tra bên dưới chỉ phân tích chuỗi hoặc kiểm tra tài nguyên do bạn cung cấp. Không thực hiện dò quét máy chủ, cổng mạng hay endpoint của bên thứ ba.</div>
+    <div class="grid">
+      <div class="card span-6"><div class="card-head"><h3>URL & domain inspector</h3><span class="tag info">SAFE CHECK</span></div>
+        <div class="field"><label>URL cần kiểm tra</label><input id="urlInput" placeholder="https://example.com/path"></div>
+        <button class="btn" id="inspectUrl">Phân tích URL</button>
+        <div class="output" id="urlOut" style="margin-top:12px">Kết quả sẽ hiển thị tại đây.</div>
+      </div>
+      <div class="card span-6"><div class="card-head"><h3>Text pattern scanner</h3><span class="tag info">LOCAL TEXT</span></div>
+        <div class="field"><label>Văn bản cần rà soát</label><textarea id="patternInput" placeholder="Dán nội dung log hoặc văn bản cần kiểm tra..."></textarea></div>
+        <button class="btn" id="scanText">Quét mẫu</button>
+        <div class="output" id="patternOut" style="margin-top:12px">Chưa có kết quả.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-defense">
+    <div class="grid">
+      <div class="card span-6"><div class="card-head"><h3>File integrity / SHA-256</h3><span class="tag">LOCAL FILE</span></div>
+        <div class="field"><label>Chọn tệp trên thiết bị</label><input type="file" id="hashFile"></div>
+        <button class="btn" id="hashBtn">Tạo SHA-256</button>
+        <div class="output" id="hashOut" style="margin-top:12px">Chọn một tệp để tạo checksum. Nội dung tệp không được tải lên.</div>
+      </div>
+      <div class="card span-6"><div class="card-head"><h3>Defense checklist</h3><span class="tag info">LOCAL NOTES</span></div>
+        <div id="checklist" class="log-list">
+          <label class="log-item"><input type="checkbox"> <span class="log-text">Bật cập nhật hệ điều hành và ứng dụng</span></label>
+          <label class="log-item"><input type="checkbox"> <span class="log-text">Dùng mật khẩu riêng cho từng tài khoản</span></label>
+          <label class="log-item"><input type="checkbox"> <span class="log-text">Bật xác thực đa yếu tố khi có thể</span></label>
+          <label class="log-item"><input type="checkbox"> <span class="log-text">Sao lưu tệp quan trọng định kỳ</span></label>
+          <label class="log-item"><input type="checkbox"> <span class="log-text">Kiểm tra nguồn gốc tệp trước khi chạy</span></label>
+        </div>
+        <p class="muted tiny">Checklist chỉ lưu trong phiên hiện tại.</p>
+      </div>
+      <div class="card span-12"><div class="card-head"><h3>Capability monitor</h3><span class="tag warn">BROWSER SANDBOX</span></div><div class="table-wrap"><table><thead><tr><th>Hạng mục</th><th>Trạng thái</th><th>Giới hạn</th></tr></thead><tbody>
+        <tr><td>File access</td><td><span class="tag">User-selected</span></td><td>Chỉ tệp người dùng chọn</td></tr>
+        <tr><td>Process monitor</td><td><span class="tag warn">Unavailable</span></td><td>Không đọc danh sách tiến trình hệ điều hành</td></tr>
+        <tr><td>Memory monitor</td><td><span class="tag warn">Limited</span></td><td>Không đọc RAM của ứng dụng khác</td></tr>
+        <tr><td>Packet capture</td><td><span class="tag warn">Unavailable</span></td><td>Cần công cụ hệ thống có quyền phù hợp</td></tr>
+        <tr><td>File checksum</td><td><span class="tag">Available</span></td><td>SHA-256 bằng Web Crypto</td></tr>
+      </tbody></table></div></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-logs">
+    <div class="grid">
+      <div class="card span-7"><div class="card-head"><h3>Log analyzer</h3><span class="tag info">LOCAL PARSER</span></div>
+        <div class="field"><label>Dán log / nội dung cần phân tích</label><textarea id="logInput" placeholder="[INFO] Service started&#10;[WARN] Retry connection&#10;[ERROR] Request failed"></textarea></div>
+        <div class="row"><button class="btn" id="analyzeLogs">Phân tích log</button><button class="btn secondary" id="sampleLogs">Nạp ví dụ</button><button class="btn secondary" id="clearLogs">Xóa ô</button></div>
+        <div class="output" id="logOut" style="margin-top:12px">Chưa có kết quả phân tích.</div>
+      </div>
+      <div class="card span-5"><div class="card-head"><h3>Event stream</h3><button class="btn secondary small" id="clearEvents">Xóa lịch sử</button></div><div class="log-list" id="eventStream"><div class="empty">Chưa có sự kiện.</div></div></div>
+      <div class="card span-12"><div class="card-head"><h3>Session metrics</h3><span class="muted tiny">Tổng hợp từ thao tác trong trang</span></div><div class="grid">
+        <div class="span-4"><div class="stat" id="metricInfo">0</div><div class="stat-sub">INFO lines</div></div><div class="span-4"><div class="stat" id="metricWarn">0</div><div class="stat-sub">WARN lines</div></div><div class="span-4"><div class="stat" id="metricError">0</div><div class="stat-sub">ERROR lines</div></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-keytest">
+    <div class="notice">Đây không phải keylogger. Trang chỉ nhận phím khi bạn chủ động focus vào vùng thử bên dưới; không ghi phím ngoài trang, không chạy nền và không gửi dữ liệu đi đâu.</div>
+    <div class="grid">
+      <div class="card span-7"><div class="card-head"><h3>Keyboard input tester</h3><span class="tag">FOCUS-ONLY</span></div>
+        <div class="field"><label>Nhấn vào vùng này rồi thử phím</label><textarea id="keyArea" placeholder="Click vào đây và nhấn phím..."></textarea></div>
+        <div class="row"><button class="btn secondary" id="clearKeys">Xóa lịch sử phím</button><span class="muted tiny">Chỉ giữ tối đa 30 sự kiện gần nhất.</span></div>
+      </div>
+      <div class="card span-5"><div class="card-head"><h3>Key events</h3><span class="tag info" id="keyCount">0 events</span></div><div class="output" id="keyOut">Chưa có phím nào được nhấn trong vùng thử.</div></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-settings">
+    <div class="grid">
+      <div class="card span-6"><div class="card-head"><h3>Giao diện</h3><span class="tag info">PREFERENCES</span></div>
+        <div class="field"><label>Màu nhấn</label><select id="accentSelect"><option value="blue">Blue / Cyan</option><option value="green">Green</option><option value="violet">Violet</option><option value="rose">Rose</option></select></div>
+        <button class="btn" id="applyAccent">Áp dụng giao diện</button>
+      </div>
+      <div class="card span-6"><div class="card-head"><h3>Dữ liệu workspace</h3><span class="tag warn">LOCAL</span></div>
+        <p class="muted tiny">Xóa profile và tùy chọn đã lưu trên trình duyệt này. Lịch sử sự kiện trong phiên sẽ được xóa khi tải lại trang.</p>
+        <button class="btn danger" id="resetData">Xóa dữ liệu đã lưu</button>
+      </div>
+      <div class="card span-12"><div class="card-head"><h3>Thông tin ứng dụng</h3></div><p class="muted">Axiom Console là một giao diện HTML độc lập. Các tiện ích hoạt động trực tiếp trong trình duyệt; những khả năng cần quyền hệ điều hành hoặc quyền quản trị mạng được đánh dấu rõ là không khả dụng.</p><div class="output">Version: 1.0.0
+Mode: Standalone HTML
+Storage: Browser localStorage
+Network: Browser APIs only
+Privacy: No analytics / no remote upload</div></div>
+    </div>
+  </section>
+  <div class="footer">AXIOM CONSOLE · STANDALONE HTML · LOCAL-FIRST WORKSPACE</div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(()=> {
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const state={events:[],logs:0,files:0,alerts:0,keys:[]};
+const titles={overview:'Tổng quan hệ thống',game:'Game tools',network:'Network monitor',scanner:'Scanner & recon',defense:'Automation & defense',logs:'Logs & anomaly',keytest:'Key input tester',settings:'Cài đặt'};
+function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2400)}
+function record(message,type='INFO'){const now=new Date();state.events.unshift({time:now.toLocaleTimeString('vi-VN'),message,type});state.events=state.events.slice(0,30);state.logs++;if(type==='WARN'||type==='ERROR')state.alerts++;renderEvents();updateStats()}
+function renderEvents(){const html=state.events.map(e=>`<div class="log-item"><span class="log-time">${e.time}</span><div><span class="tag ${e.type==='ERROR'?'danger':e.type==='WARN'?'warn':'info'}">${e.type}</span><div class="log-text" style="margin-top:4px">${escapeHtml(e.message)}</div></div></div>`).join('')||'<div class="empty">Chưa có sự kiện.</div>';$('#eventStream').innerHTML=html;$('#recentLogs').innerHTML=html}
+function updateStats(){$('#statLogs').textContent=state.logs;$('#statFiles').textContent=state.files;$('#statAlerts').textContent=state.alerts}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function go(page){$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));$$('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('#pageTitle').textContent=titles[page]||'Axiom Console';$('#sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-goto]');if(b)go(b.dataset.goto)});
+$('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('open');
+$('#quickLog').onclick=()=>{record('Người dùng tạo log nhanh');toast('Đã ghi sự kiện vào Event stream')};
+$('#clearEvents').onclick=()=>{state.events=[];state.logs=0;state.alerts=0;renderEvents();updateStats();toast('Đã xóa lịch sử phiên')};
+$('#refreshNet').onclick=updateNetwork;
+function updateNetwork(){const online=navigator.onLine;$('#netStatus').textContent=online?'ONLINE':'OFFLINE';$('#netStatus').style.color=online?'var(--green)':'var(--red)';$('#onlineState').textContent=online?'YES':'NO';const c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;$('#netType').textContent=c?`Loại kết nối: ${c.effectiveType||c.type||'không rõ'}`:'Không có Network Information API';$('#connectionHint').textContent=c&&c.downlink?`${c.downlink} Mbps`:'N/A';$('#netBar').style.width=online?'85%':'8%'}
+window.addEventListener('online',updateNetwork);window.addEventListener('offline',updateNetwork);updateNetwork();
+$('#latencyBtn').onclick=async()=>{const out=$('#latencyOut');out.textContent='Đang đo...';const start=performance.now();try{await fetch('https://www.google.com/generate_204',{mode:'no-cors',cache:'no-store'});out.textContent=`Thời gian request: ${(performance.now()-start).toFixed(0)} ms\nLưu ý: no-cors chỉ xác nhận request hoàn tất ở mức trình duyệt, không phải phép đo ping ICMP.`;record('Đã chạy phép đo request latency')}catch(e){out.textContent='Không thể hoàn tất request. Kiểm tra kết nối hoặc chính sách mạng.';record('Phép đo latency thất bại','WARN')}};
+$('#inspectUrl').onclick=()=>{const raw=$('#urlInput').value.trim(),out=$('#urlOut');try{const u=new URL(raw);const suspicious=/^(http:)$/.test(u.protocol);out.textContent=[`Protocol: ${u.protocol}`,`Hostname: ${u.hostname}`,`Port: ${u.port||'(mặc định)'}`,`Path: ${u.pathname}`,`Query params: ${[...u.searchParams.keys()].length}`,`HTTPS: ${u.protocol==='https:'?'Có':'Không'}`,`Gợi ý: ${suspicious?'URL dùng HTTP không mã hóa.':'Cấu trúc URL hợp lệ; điều này không đảm bảo website an toàn.'}`].join('\\n');record(`Đã phân tích URL ${u.hostname}`,suspicious?'WARN':'INFO')}catch(e){out.textContent='URL không hợp lệ. Hãy nhập đầy đủ, ví dụ https://example.com';record('URL không hợp lệ','WARN')}};
+$('#scanText').onclick=()=>{const t=$('#patternInput').value;const rules=[['Email',/[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}/gi],['IPv4',/\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b/g],['URL',/https?:\\/\\/[^\\s]+/gi],['Token-like string',/\\b(?:api[_-]?key|token|secret)\\s*[:=]\\s*\\S+/gi]];let lines=[`Số ký tự: ${t.length}`,`Số dòng: ${t? t.split(/\\r?\\n/).length:0}`];rules.forEach(([n,re])=>{const m=t.match(re)||[];lines.push(`${n}: ${m.length}${m.length?' — '+m.slice(0,5).join(', '):''}`)});$('#patternOut').textContent=lines.join('\\n');record('Đã quét mẫu văn bản cục bộ')};
+$('#hashBtn').onclick=async()=>{const f=$('#hashFile').files[0],out=$('#hashOut');if(!f){toast('Hãy chọn một tệp trước');return}if(!crypto.subtle){out.textContent='Web Crypto không khả dụng trong ngữ cảnh này. Hãy mở bằng HTTPS hoặc localhost.';return}out.textContent='Đang đọc tệp và tạo SHA-256...';try{const buf=await f.arrayBuffer(),digest=await crypto.subtle.digest('SHA-256',buf),hex=[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join('');out.textContent=`File: ${f.name}\\nSize: ${f.size.toLocaleString()} bytes\\nSHA-256:\\n${hex}`;state.files++;updateStats();record(`Đã tạo checksum cho ${f.name}`)}catch(e){out.textContent='Không thể tạo checksum: '+e.message;record('Tạo checksum thất bại','ERROR')}};
+$('#sampleLogs').onclick=()=>{$('#logInput').value='[INFO] Service started\\n[INFO] User session created\\n[WARN] Retry connection after timeout\\n[ERROR] Request failed: upstream unavailable\\n[INFO] Recovery completed\\n[WARN] High memory usage detected';toast('Đã nạp log mẫu')};
+$('#clearLogs').onclick=()=>{$('#logInput').value='';$('#logOut').textContent='Chưa có kết quả phân tích.'};
+$('#analyzeLogs').onclick=()=>{const text=$('#logInput').value,lines=text.split(/\\r?\\n/).filter(Boolean);const count={INFO:0,WARN:0,ERROR:0,OTHER:0};const hits=[];lines.forEach((line,i)=>{const u=line.toUpperCase();let k=u.includes('ERROR')||u.includes('FATAL')? 'ERROR':u.includes('WARN')?'WARN':u.includes('INFO')?'INFO':'OTHER';count[k]++;if(k==='ERROR'||k==='WARN')hits.push(`${i+1}: ${line}`)});$('#metricInfo').textContent=count.INFO;$('#metricWarn').textContent=count.WARN;$('#metricError').textContent=count.ERROR;$('#logOut').textContent=[`Tổng dòng: ${lines.length}`,`INFO: ${count.INFO}`,`WARN: ${count.WARN}`,`ERROR/FATAL: ${count.ERROR}`,`Khác: ${count.OTHER}`,'','Dòng cần chú ý:',...(hits.length?hits:['Không phát hiện WARN/ERROR theo từ khóa cơ bản.'])].join('\\n');record(`Phân tích ${lines.length} dòng log — ${count.ERROR} lỗi, ${count.WARN} cảnh báo`,count.ERROR?'ERROR':count.WARN?'WARN':'INFO')};
+$('#keyArea').addEventListener('keydown',e=>{const item=`${new Date().toLocaleTimeString('vi-VN')}  key=${e.key}  code=${e.code}  ${e.repeat?'repeat':''}`;state.keys.unshift(item);state.keys=state.keys.slice(0,30);$('#keyOut').textContent=state.keys.join('\\n');$('#keyCount').textContent=state.keys.length+' events'});
+$('#clearKeys').onclick=()=>{state.keys=[];$('#keyOut').textContent='Đã xóa. Nhấn phím trong vùng thử để bắt đầu lại.';$('#keyCount').textContent='0 events'};
+$('#saveGame').onclick=()=>{localStorage.setItem('axiom-game-profile',JSON.stringify({name:$('#gameName').value,notes:$('#gameNotes').value}));record('Đã lưu game profile');toast('Đã lưu profile trên thiết bị')};
+try{const p=JSON.parse(localStorage.getItem('axiom-game-profile')||'null');if(p){$('#gameName').value=p.name||'';$('#gameNotes').value=p.notes||''}}catch{}
+const palettes={blue:['#62a8ff','#55e2df'],green:['#62d69b','#8be8c0'],violet:['#a58bff','#63c8ff'],rose:['#ff83aa','#ffc0d0']};
+$('#applyAccent').onclick=()=>{const [a,b]=palettes[$('#accentSelect').value];document.documentElement.style.setProperty('--blue',a);document.documentElement.style.setProperty('--cyan',b);localStorage.setItem('axiom-accent',$('#accentSelect').value);toast('Đã áp dụng màu giao diện')};
+try{const a=localStorage.getItem('axiom-accent');if(a&&palettes[a]){$('#accentSelect').value=a;const [x,y]=palettes[a];document.documentElement.style.setProperty('--blue',x);document.documentElement.style.setProperty('--cyan',y)}}catch{}
+$('#resetData').onclick=()=>{if(confirm('Xóa game profile và màu giao diện đã lưu?')){localStorage.removeItem('axiom-game-profile');localStorage.removeItem('axiom-accent');$('#gameName').value='';$('#gameNotes').value='';toast('Đã xóa dữ liệu đã lưu');record('Người dùng xóa dữ liệu workspace','WARN')}};
+$$('[data-goto]').forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter')go(el.dataset.goto)}));
+})();
+</script>
+</body>
+</html>
