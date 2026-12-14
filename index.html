@@ -1,600 +1,687 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NDUC KEY — Tạo key kích hoạt script</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔑</text></svg>">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#07080d" />
+<title>NDUC KEY · License Panel</title>
 <style>
   :root{
-    --bg:#070b14;
-    --bg2:#0c1220;
-    --card:rgba(18,26,42,.72);
-    --line:rgba(120,160,255,.16);
-    --txt:#e8eefc;
-    --dim:#8a9ab5;
-    --acc:#5b8cff;
-    --acc2:#29e0c4;
-    --ok:#2ee6a8;
-    --warn:#ffc75a;
-    --bad:#ff6b81;
+    --bg:#07080d; --panel:#0d1018; --panel2:#11151f; --line:rgba(255,255,255,.08);
+    --txt:#e8ecf5; --dim:#8b93a7; --cyan:#00e5ff; --violet:#a855f7; --green:#22e39a;
+    --amber:#ffb020; --red:#ff5470; --radius:16px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;min-height:100%}
   body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
     background:
-      radial-gradient(900px 500px at 10% -10%, rgba(91,140,255,.22), transparent 60%),
-      radial-gradient(800px 500px at 100% 0%, rgba(41,224,196,.16), transparent 55%),
-      linear-gradient(180deg,var(--bg),var(--bg2) 60%,#070b14);
-    color:var(--txt);
-    padding:18px 14px 60px;
-    min-height:100vh;
+      radial-gradient(900px 500px at 12% -8%, rgba(0,229,255,.16), transparent 62%),
+      radial-gradient(760px 460px at 92% 0%, rgba(168,85,247,.16), transparent 60%),
+      var(--bg);
+    color:var(--txt); font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:1040px;margin:0 auto}
-  header{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+  .wrap{max-width:1120px;margin:0 auto;padding:22px 16px 64px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px}
   .logo{
-    width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:21px;
-    background:linear-gradient(140deg,var(--acc),var(--acc2));
-    box-shadow:0 8px 26px rgba(60,120,255,.35);
+    width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-weight:800;letter-spacing:.5px;
+    background:linear-gradient(145deg,rgba(0,229,255,.22),rgba(168,85,247,.22));
+    border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 0 24px rgba(0,229,255,.18), inset 0 0 18px rgba(168,85,247,.12);
+    color:#fff;font-size:15px
   }
-  h1{font-size:19px;margin:0;letter-spacing:.3px}
-  .sub{font-size:12px;color:var(--dim);margin-top:2px}
-  .spacer{flex:1}
+  .brand h1{font-size:17px;margin:0;letter-spacing:.4px}
+  .brand p{margin:2px 0 0;font-size:11.5px;color:var(--dim);letter-spacing:.6px;text-transform:uppercase}
+  .top-actions{display:flex;gap:8px;align-items:center}
+  .pill{
+    font-size:11.5px;color:var(--dim);border:1px solid var(--line);background:rgba(255,255,255,.03);
+    padding:7px 12px;border-radius:999px;display:flex;align-items:center;gap:7px
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
   .card{
-    background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;
-    backdrop-filter:blur(14px);box-shadow:0 14px 40px rgba(0,0,0,.34);
+    background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px;backdrop-filter:blur(14px);box-shadow:0 18px 44px rgba(0,0,0,.42)
   }
-  .card + .card{margin-top:14px}
-  .tabs{display:flex;gap:6px;background:rgba(255,255,255,.04);border:1px solid var(--line);padding:5px;border-radius:14px;margin-bottom:14px;overflow:auto}
-  .tab{
-    flex:1;min-width:112px;text-align:center;padding:10px 12px;border-radius:10px;font-size:13.5px;
-    color:var(--dim);cursor:pointer;user-select:none;white-space:nowrap;transition:.18s;
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px;margin-bottom:16px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+  .stat span{display:block;font-size:10.5px;letter-spacing:.9px;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+  .stat b{font-size:22px;font-variant-numeric:tabular-nums}
+  .stat.a b{color:var(--green)} .stat.u b{color:var(--cyan)} .stat.e b{color:var(--amber)} .stat.r b{color:var(--red)}
+  .grid{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:900px){.grid{grid-template-columns:340px 1fr;align-items:start}}
+  h2{font-size:13px;letter-spacing:1.1px;text-transform:uppercase;color:var(--dim);margin:0 0 14px;font-weight:600}
+  .plans{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:14px}
+  .plan{
+    border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--dim);
+    border-radius:11px;padding:11px 4px;font-size:12px;font-weight:600;cursor:pointer;transition:.16s;text-align:center
   }
-  .tab.on{background:linear-gradient(140deg,rgba(91,140,255,.9),rgba(41,224,196,.85));color:#04101f;font-weight:700;box-shadow:0 6px 18px rgba(60,140,255,.28)}
-  label{display:block;font-size:12px;color:var(--dim);margin:0 0 6px;letter-spacing:.2px}
+  .plan:hover{border-color:rgba(0,229,255,.4);color:#fff}
+  .plan.on{
+    background:linear-gradient(160deg,rgba(0,229,255,.2),rgba(168,85,247,.2));
+    border-color:rgba(0,229,255,.6);color:#fff;box-shadow:0 0 18px rgba(0,229,255,.2)
+  }
+  label{display:block;font-size:11.5px;color:var(--dim);margin:0 0 6px;letter-spacing:.4px}
   input,select,textarea{
-    width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--line);
-    background:rgba(8,14,26,.85);color:var(--txt);font-size:14px;outline:none;font-family:inherit;
+    width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--txt);
+    border-radius:11px;padding:11px 12px;font-size:14px;outline:none;font-family:inherit;transition:.16s
   }
-  input:focus,select:focus{border-color:rgba(91,140,255,.7);box-shadow:0 0 0 3px rgba(91,140,255,.14)}
-  .row{display:flex;gap:10px;flex-wrap:wrap}
-  .row > div{flex:1;min-width:150px}
-  .field + .field{margin-top:12px}
-  button{
-    border:0;border-radius:12px;padding:12px 18px;font-size:14px;font-weight:700;cursor:pointer;
-    background:linear-gradient(140deg,var(--acc),#3a6cff);color:#fff;font-family:inherit;transition:.15s;
+  input:focus,textarea:focus,select:focus{border-color:rgba(0,229,255,.55);box-shadow:0 0 0 3px rgba(0,229,255,.1)}
+  .row{display:flex;gap:10px}
+  .field{margin-bottom:12px;flex:1}
+  button{font-family:inherit;cursor:pointer;border:none;border-radius:11px;font-size:13.5px;font-weight:600;transition:.16s}
+  .btn{
+    width:100%;padding:13px;color:#04121a;
+    background:linear-gradient(120deg,var(--cyan),#5ee7ff 42%,var(--violet));
+    box-shadow:0 10px 26px rgba(0,229,255,.22);letter-spacing:.3px
   }
-  button:active{transform:translateY(1px)}
-  button.ghost{background:rgba(255,255,255,.07);color:var(--txt);border:1px solid var(--line);font-weight:600}
-  button.mini{padding:7px 11px;font-size:12px;border-radius:9px}
-  button.danger{background:rgba(255,107,129,.16);color:#ffb3c0;border:1px solid rgba(255,107,129,.35)}
-  button.ok{background:rgba(46,230,168,.14);color:#8ff2d2;border:1px solid rgba(46,230,168,.32)}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:14px}
-  .stat{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px;padding:12px}
-  .stat b{display:block;font-size:22px;letter-spacing:.5px}
-  .stat span{font-size:11.5px;color:var(--dim)}
-  table{width:100%;border-collapse:collapse;font-size:13px}
-  th{text-align:left;font-size:11px;color:var(--dim);font-weight:600;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
-  td{padding:10px 6px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:middle}
-  .key{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:.4px;word-break:break-all}
-  .pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
-  .p-active{background:rgba(46,230,168,.14);color:#7ff0cd;border:1px solid rgba(46,230,168,.3)}
-  .p-unused{background:rgba(91,140,255,.15);color:#a9c2ff;border:1px solid rgba(91,140,255,.32)}
-  .p-expired{background:rgba(255,199,90,.14);color:#ffd693;border:1px solid rgba(255,199,90,.3)}
-  .p-revoked{background:rgba(255,107,129,.14);color:#ffb0bd;border:1px solid rgba(255,107,129,.3)}
-  .muted{color:var(--dim);font-size:12px}
+  .btn:hover{filter:brightness(1.07)} .btn:disabled{opacity:.55;cursor:not-allowed}
+  .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line);box-shadow:none;padding:9px 13px;width:auto}
+  .btn.ghost:hover{border-color:rgba(0,229,255,.5)}
+  .btn.danger{background:transparent;color:var(--red);border:1px solid rgba(255,84,112,.45);box-shadow:none;padding:9px 13px;width:auto}
+  .btn.danger:hover{background:rgba(255,84,112,.12)}
+  .tabs{display:flex;gap:6px;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:0;flex-wrap:wrap}
+  .tab{background:none;color:var(--dim);padding:9px 12px;font-size:12.5px;border-radius:9px 9px 0 0;position:relative}
+  .tab.on{color:#fff} .tab.on::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:2px}
+  .list-head{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
+  .list-head input{flex:1;min-width:150px}
+  .list-head select{width:auto;min-width:170px}
+  .keyrow{
+    display:flex;gap:12px;align-items:center;justify-content:space-between;
+    padding:12px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.022);margin-bottom:8px;flex-wrap:wrap
+  }
+  .k-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;letter-spacing:.4px;word-break:break-all}
+  .k-sub{font-size:11px;color:var(--dim);margin-top:4px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .tag{font-size:10px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);letter-spacing:.4px}
+  .tag.active{color:var(--green);border-color:rgba(34,227,154,.4);background:rgba(34,227,154,.1)}
+  .tag.unused{color:var(--cyan);border-color:rgba(0,229,255,.35);background:rgba(0,229,255,.09)}
+  .tag.expired{color:var(--amber);border-color:rgba(255,176,32,.35);background:rgba(255,176,32,.09)}
+  .tag.revoked{color:var(--red);border-color:rgba(255,84,112,.35);background:rgba(255,84,112,.09)}
+  .acts{display:flex;gap:6px;flex-wrap:wrap}
+  .mini{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--dim);padding:7px 10px;font-size:11.5px;border-radius:9px}
+  .mini:hover{color:#fff;border-color:rgba(0,229,255,.45)}
+  .mini.danger:hover{color:var(--red);border-color:rgba(255,84,112,.5)}
+  .empty{text-align:center;color:var(--dim);font-size:13px;padding:34px 10px}
   .toast{
-    position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
-    background:rgba(12,20,34,.95);border:1px solid var(--line);color:#fff;padding:11px 18px;border-radius:12px;
-    font-size:13.5px;transition:.22s;z-index:99;box-shadow:0 12px 40px rgba(0,0,0,.5);max-width:90vw;text-align:center;
+    position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);z-index:60;
+    background:#0f1420;border:1px solid rgba(0,229,255,.45);color:#fff;padding:11px 18px;border-radius:12px;
+    font-size:13px;box-shadow:0 16px 44px rgba(0,0,0,.6);transition:.32s;max-width:90vw
   }
-  .toast.show{opacity:1;transform:translate(-50%,0)}
-  .hidden{display:none!important}
-  code{font-family:ui-monospace,Menlo,monospace;background:rgba(255,255,255,.06);padding:2px 6px;border-radius:6px;font-size:12.5px}
-  .codebox{
-    background:rgba(5,10,20,.9);border:1px solid var(--line);border-radius:12px;padding:13px;
-    font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#b9d0ff;overflow:auto;white-space:pre;line-height:1.6;
-  }
-  .hint{font-size:12.5px;color:var(--dim);line-height:1.65}
-  .hint b{color:#cfe0ff}
-  .empty{text-align:center;color:var(--dim);padding:26px 0;font-size:13px}
-  @media (max-width:640px){
-    body{padding:14px 10px 50px}
-    h1{font-size:17px}
-    .card{padding:13px;border-radius:16px}
-  }
+  .toast.on{transform:translate(-50%,0)}
+  .toast.err{border-color:rgba(255,84,112,.55)}
+  .login{max-width:380px;margin:9vh auto 0}
+  .hide{display:none!important}
+  .muted{color:var(--dim);font-size:12px;line-height:1.6}
+  .code{font-family:ui-monospace,Menlo,monospace;background:#0a0d14;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:11.5px;word-break:break-all;color:#9fe8ff}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div class="logo">🔑</div>
-    <div>
-      <h1>NDUC KEY</h1>
-      <div class="sub">Tạo key kích hoạt script · 1 key = 1 thiết bị</div>
+  <header class="top">
+    <div class="brand">
+      <div class="logo">NK</div>
+      <div>
+        <h1>NDUC KEY</h1>
+        <p>License control panel</p>
+      </div>
     </div>
-    <div class="spacer"></div>
-    <button class="ghost mini hidden" id="btnLogout">Đăng xuất</button>
+    <div class="top-actions" id="topActions">
+      <div class="pill"><span class="dot"></span><span id="srvState">online</span></div>
+      <button class="btn ghost hide" id="logoutBtn">Đăng xuất</button>
+    </div>
   </header>
 
   <!-- LOGIN -->
-  <div id="viewAuth">
-    <div class="card">
-      <div class="tabs">
-        <div class="tab on" data-auth="login">Đăng nhập</div>
-        <div class="tab" data-auth="setup">Tạo tài khoản (lần đầu)</div>
-      </div>
-
-      <div id="paneLogin">
-        <div class="field"><label>Email đăng nhập</label><input id="lgUser" autocomplete="username" placeholder="ban@nduc.local"></div>
-        <div class="field"><label>Mật khẩu</label><input id="lgPass" type="password" autocomplete="current-password" placeholder="••••••••"></div>
-        <div style="margin-top:16px"><button id="btnLogin" style="width:100%">Đăng nhập</button></div>
-      </div>
-
-      <div id="paneSetup" class="hidden">
-        <p class="hint">Chỉ làm một lần. Mã thiết lập nằm trong tin nhắn bạn nhận được.</p>
-        <div class="field"><label>Tên đăng nhập</label><input id="stUser" placeholder="admin"></div>
-        <div class="field"><label>Email (dùng để đăng nhập)</label><input id="stEmail" placeholder="ban@nduc.local"></div>
-        <div class="field"><label>Mật khẩu (từ 8 ký tự)</label><input id="stPass" type="password" placeholder="••••••••"></div>
-        <div class="field"><label>Mã thiết lập</label><input id="stKey" placeholder="NDUC-SETUP-..."></div>
-        <div style="margin-top:16px"><button id="btnSetup" style="width:100%">Tạo tài khoản quản trị</button></div>
-      </div>
-    </div>
-  </div>
+  <section class="card login" id="loginCard">
+    <h2>Đăng nhập quản trị</h2>
+    <div class="field"><label>Tài khoản</label><input id="lUser" autocomplete="username" placeholder="Nduc@Zwick.local" /></div>
+    <div class="field"><label>Mật khẩu</label><input id="lPass" type="password" autocomplete="current-password" placeholder="••••••••" /></div>
+    <button class="btn" id="loginBtn">Vào panel</button>
+  </section>
 
   <!-- APP -->
-  <div id="viewApp" class="hidden">
-    <div class="stats">
-      <div class="stat"><b id="sTotal">0</b><span>Tổng key</span></div>
-      <div class="stat"><b id="sActive">0</b><span>Đang dùng</span></div>
-      <div class="stat"><b id="sUnused">0</b><span>Chưa kích hoạt</span></div>
-      <div class="stat"><b id="sExpired">0</b><span>Hết hạn</span></div>
-    </div>
+  <section id="app" class="hide">
+    <div class="stats" id="stats"></div>
 
     <div class="tabs">
-      <div class="tab on" data-view="create">Tạo key</div>
-      <div class="tab" data-view="list">Danh sách key</div>
-      <div class="tab" data-view="api">Gắn vào script</div>
-      <div class="tab" data-view="settings">Cài đặt</div>
+      <button class="tab on" data-tab="keys">Quản lý key</button>
+      <button class="tab" data-tab="settings">Cài đặt</button>
+      <button class="tab" data-tab="api">Tích hợp script</button>
     </div>
 
-    <!-- CREATE -->
-    <div class="card" id="paneCreate">
-      <div class="row">
-        <div class="field" style="flex:1">
-          <label>Gói thời hạn</label>
-          <select id="cPlan">
-            <option value="1h">1 giờ</option>
-            <option value="1d" selected>1 ngày</option>
-            <option value="7d">7 ngày</option>
-            <option value="30d">1 tháng</option>
-            <option value="life">Vĩnh viễn</option>
-          </select>
+    <!-- TAB KEYS -->
+    <div id="tab-keys">
+      <div class="grid">
+        <div class="card">
+          <h2>Tạo key mới</h2>
+          <div class="plans" id="plans"></div>
+          <div class="row">
+            <div class="field"><label>Số lượng</label><input id="qty" type="number" min="1" max="200" value="1" /></div>
+            <div class="field"><label>Ghi chú</label><input id="note" placeholder="VD: khách 12/12" maxlength="80" /></div>
+          </div>
+          <button class="btn" id="createBtn">Tạo key</button>
+          <div id="createdBox" class="hide" style="margin-top:14px">
+            <label>Key vừa tạo</label>
+            <div class="code" id="createdKeys"></div>
+            <button class="btn ghost" id="copyAll" style="margin-top:8px;width:100%">Copy tất cả</button>
+          </div>
         </div>
-        <div class="field" style="flex:1">
-          <label>Số lượng (tối đa 200)</label>
-          <input id="cQty" type="number" min="1" max="200" value="1">
+
+        <div class="card">
+          <h2>Danh sách key</h2>
+          <div class="list-head">
+            <input id="search" placeholder="Tìm key / HWID / ghi chú…" />
+            <select id="filterSel">
+              <option value="all">Tất cả key</option>
+              <option value="active">Key đang dùng</option>
+              <option value="unused">Key chưa kích hoạt</option>
+              <option value="expired">Key hết hạn</option>
+              <option value="revoked">Key thu hồi</option>
+            </select>
+            <button class="btn danger" id="clearHistoryBtn">Xoá lịch sử key</button>
+          </div>
+          <div id="keyList"></div>
         </div>
       </div>
-      <div class="field"><label>Ghi chú (không bắt buộc)</label><input id="cNote" placeholder="VD: khách Zalo 12/12"></div>
-      <div style="margin-top:16px"><button id="btnCreate" style="width:100%">Tạo key</button></div>
-      <div id="createdBox" class="hidden" style="margin-top:16px">
-        <div class="row" style="align-items:center;margin-bottom:10px">
-          <div class="muted">Key vừa tạo — bấm để copy:</div>
-          <div style="flex:0"><button class="ghost mini" id="btnCopyAll">Copy tất cả</button></div>
-        </div>
-        <div class="codebox" id="createdList"></div>
+    </div>
+
+    <!-- TAB SETTINGS -->
+    <div id="tab-settings" class="hide">
+      <div class="card" style="max-width:460px">
+        <h2>Đổi mật khẩu</h2>
+        <div class="field"><label>Mật khẩu hiện tại</label><input id="pwCur" type="password" /></div>
+        <div class="field"><label>Mật khẩu mới</label><input id="pwNew" type="password" /></div>
+        <button class="btn" id="pwBtn">Cập nhật</button>
+        <p class="muted" style="margin-top:14px">Key hợp lệ: 32 ký tự A–Z, 0–9. Mỗi key khoá vào 1 thiết bị ngay lần kích hoạt đầu tiên — muốn đổi máy thì bấm “Reset thiết bị”.</p>
       </div>
     </div>
 
-    <!-- LIST -->
-    <div class="card hidden" id="paneList">
-      <div class="row" style="margin-bottom:12px">
-        <div style="flex:2"><input id="qSearch" placeholder="Tìm theo key / thiết bị / ghi chú…"></div>
-        <div style="flex:0"><button class="ghost" id="btnReload">Tải lại</button></div>
-      </div>
-      <div style="overflow:auto">
-        <table>
-          <thead><tr>
-            <th>Key</th><th>Gói</th><th>Trạng thái</th><th>Thiết bị</th><th>Ghi chú</th><th style="text-align:right">Thao tác</th>
-          </tr></thead>
-          <tbody id="tbody"><tr><td colspan="6"><div class="empty">Chưa có key nào</div></td></tr></tbody>
-        </table>
-      </div>
-      <div class="muted" id="listInfo" style="margin-top:10px"></div>
-    </div>
-
-    <!-- API -->
-    <div class="card hidden" id="paneApi">
-      <div class="hint">Dán địa chỉ này vào dòng thứ 2 của file script Lua:</div>
-      <div class="codebox" style="margin-top:10px" id="apiLine">_G.NDUC_KEY_SERVER = "https://…"</div>
-      <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
-        <button class="ghost mini" id="btnCopyApi">Copy dòng cấu hình</button>
-        <button class="ghost mini" id="btnTestApi">Kiểm tra server</button>
-      </div>
-      <div class="hint" style="margin-top:16px">
-        <b>Cách script hoạt động:</b><br>
-        1. Người dùng mở script, nhập key bạn tạo ở đây.<br>
-        2. Script gọi server, key được khóa vào máy đó và bắt đầu tính thời gian.<br>
-        3. Máy khác nhập cùng key sẽ bị chặn (KEY_IN_USE). Hết hạn → bắt nhập key mới.
+    <!-- TAB API -->
+    <div id="tab-api" class="hide">
+      <div class="card">
+        <h2>Script gọi gì</h2>
+        <p class="muted">Script chỉ cần gọi đúng 2 bước dưới đây. Đổi địa chỉ server trong file Lua sang domain của bạn là xong.</p>
+        <div class="code" id="apiCode"></div>
+        <p class="muted" style="margin-top:12px">Key hợp lệ: 32 ký tự A–Z, 0–9 (đúng định dạng script yêu cầu). Mỗi key khoá vào 1 thiết bị ở lần kích hoạt đầu tiên; muốn đổi máy thì bấm “Reset thiết bị”.</p>
       </div>
     </div>
-
-    <!-- SETTINGS -->
-    <div class="card hidden" id="paneSettings">
-      <div class="row">
-        <div class="field"><label>Mật khẩu hiện tại</label><input id="pwOld" type="password"></div>
-        <div class="field"><label>Mật khẩu mới</label><input id="pwNew" type="password"></div>
-      </div>
-      <div style="margin-top:16px"><button id="btnPass">Đổi mật khẩu</button></div>
-      <div class="hint" style="margin-top:18px">
-        <b>Tài khoản:</b> <span id="whoami">—</span><br>
-        Key đã tạo nằm trên server, đổi máy hay đổi trình duyệt vẫn còn nguyên.
-      </div>
-    </div>
-  </div>
+  </section>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-const $ = (id) => document.getElementById(id);
-const PLANS = { '1h': 3600, '1d': 86400, '7d': 604800, '30d': 2592000, life: 0 };
-const PLAN_LABEL = { '1h': '1 giờ', '1d': '1 ngày', '7d': '7 ngày', '30d': '1 tháng', life: 'Vĩnh viễn' };
-const API = location.origin;
-const LS_TOKEN = 'nduc_admin_token';
-const LS_USER = 'nduc_admin_user';
+/* NDUC KEY · DEMO ENGINE
+ * Cho phép panel chạy như một trang web tĩnh (mở trực tiếp file://, GitHub Pages,
+ * hosting tĩnh...) mà KHÔNG cần server Node. Dữ liệu lưu trong localStorage.
+ * Khi có server thật, index.html sẽ ưu tiên gọi API server.
+ */
+(function (root) {
+  'use strict'
 
-let token = localStorage.getItem(LS_TOKEN) || '';
-let keys = [];
+  const DUR = { '1h': 3600, '1d': 86400, '7d': 604800, '30d': 2592000, life: 0 }
+  const ALPH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
+  const DBKEY = 'nduc_demo_db'
+  const DEF_AUTH = { user: 'Nduc@Zwick.local', pass: 'nduc123' }
 
-function toast(msg) {
-  const t = $('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(t._t);
-  t._t = setTimeout(() => t.classList.remove('show'), 2000);
-}
+  function memStore() {
+    const m = Object.create(null)
+    return {
+      getItem: (k) => (k in m ? m[k] : null),
+      setItem: (k, v) => { m[k] = String(v) },
+      removeItem: (k) => { delete m[k] },
+    }
+  }
+  const LS = (function () {
+    try {
+      const t = '__nduc_t'
+      root.localStorage.setItem(t, '1')
+      root.localStorage.removeItem(t)
+      return root.localStorage
+    } catch (e) { return memStore() }
+  })()
 
-function fmtLeft(sec) {
-  if (sec <= 0) return '';
-  const d = Math.floor(sec / 86400), h = Math.floor((sec % 86400) / 3600), m = Math.floor((sec % 3600) / 60);
-  if (d > 0) return d + 'd ' + h + 'h';
-  if (h > 0) return h + 'h ' + m + 'm';
-  return m + 'm';
-}
+  const nowSec = () => Math.floor(Date.now() / 1000)
 
-function keyOf(k) {
-  const n = k.note || '';
-  const i = n.indexOf('|');
-  return i > 0 ? n.slice(0, i) : (k.code || k.username || '');
-}
-function noteOf(k) {
-  const n = k.note || '';
-  const i = n.indexOf('|');
-  return i > 0 ? n.slice(i + 1) : n;
-}
+  function load() {
+    let db = null
+    try { db = JSON.parse(LS.getItem(DBKEY) || 'null') } catch (e) { db = null }
+    if (!db || typeof db !== 'object') db = {}
+    if (!db.auth) db.auth = { user: DEF_AUTH.user, pass: DEF_AUTH.pass }
+    if (!Array.isArray(db.keys)) db.keys = []
+    return db
+  }
+  function save(db) { try { LS.setItem(DBKEY, JSON.stringify(db)) } catch (e) {} }
 
-function stateOf(k) {
-  if (k.status === 'revoked') return { cls: 'p-revoked', label: 'Thu hồi' };
-  if (!k.hwid) return { cls: 'p-unused', label: 'Chưa kích hoạt' };
-  const dur = Number(k.duration) || 0;
-  if (dur === 0) return { cls: 'p-active', label: 'Vĩnh viễn' };
-  const left = (Number(k.started_at) || 0) + dur - Math.floor(Date.now() / 1000);
-  if (left <= 0) return { cls: 'p-expired', label: 'Hết hạn' };
-  return { cls: 'p-active', label: 'Còn ' + fmtLeft(left) };
+  function rnd(n) {
+    const a = new Uint8Array(n)
+    if (root.crypto && root.crypto.getRandomValues) root.crypto.getRandomValues(a)
+    else for (let i = 0; i < n; i++) a[i] = Math.floor(Math.random() * 256)
+    return a
+  }
+  function genKey() {
+    const b = rnd(32)
+    let s = ''
+    for (let i = 0; i < 32; i++) s += ALPH[b[i] % ALPH.length]
+    return s
+  }
+
+  function fmtLeft(s) {
+    if (s <= 0) return '0'
+    const d = Math.floor(s / 86400)
+    const h = Math.floor((s % 86400) / 3600)
+    const m = Math.floor((s % 3600) / 60)
+    if (d > 0) return d + 'd ' + h + 'h'
+    if (h > 0) return h + 'h ' + m + 'm'
+    return m + 'm'
+  }
+
+  function info(k, now) {
+    if (k.status === 'revoked') return { state: 'revoked', label: 'Đã thu hồi', left: 0, expiresAt: 0 }
+    if (!k.started) return { state: 'unused', label: 'Chưa kích hoạt', left: 0, expiresAt: 0 }
+    if (k.plan === 'life') return { state: 'active', label: 'Vĩnh viễn', left: 0, expiresAt: 0 }
+    const dur = DUR[k.plan] || DUR['1d']
+    const expiresAt = k.started + dur
+    const left = expiresAt - now
+    if (left <= 0) return { state: 'expired', label: 'Hết hạn', left: 0, expiresAt }
+    return { state: 'active', label: 'Còn ' + fmtLeft(left), left, expiresAt }
+  }
+
+  function stats(db, now) {
+    const s = { total: db.keys.length, active: 0, unused: 0, expired: 0, revoked: 0 }
+    for (const k of db.keys) s[info(k, now).state]++
+    return s
+  }
+
+  function view(db, now) {
+    return db.keys.map((k) => ({
+      key: k.key, plan: k.plan, note: k.note || '', hwid: k.hwid || '',
+      status: k.status || 'active', started: k.started || 0,
+      createdAt: k.createdAt || 0, info: info(k, now),
+    })).sort((a, b) => b.createdAt - a.createdAt)
+  }
+
+  function err(status, msg) {
+    const e = new Error(msg)
+    e.status = status
+    throw e
+  }
+
+  const TOKKEY = 'nduc_demo_tokens'
+  const TOK_TTL = 30 * 86400 * 1000
+  function loadToks() {
+    let m = null
+    try { m = JSON.parse(LS.getItem(TOKKEY) || 'null') } catch (e) { m = null }
+    if (!m || typeof m !== 'object') m = {}
+    return m
+  }
+  function saveToks(m) { try { LS.setItem(TOKKEY, JSON.stringify(m)) } catch (e) {} }
+  const tokens = loadToks()
+
+  function auth(opts) {
+    const h = (opts && opts.headers) || {}
+    const raw = h.Authorization || h.authorization || ''
+    const t = String(raw).replace(/^Bearer\s+/i, '')
+    const exp = t ? Number(tokens[t] || 0) : 0
+    if (!t || !exp || exp < Date.now()) {
+      if (t) { delete tokens[t]; saveToks(tokens) }
+      err(401, 'Phiên đăng nhập hết hạn, đăng nhập lại')
+    }
+    return t
+  }
+
+  function body(opts) {
+    try { return JSON.parse((opts && opts.body) || '{}') } catch (e) { return {} }
+  }
+
+  /* ---------------- routes ---------------- */
+  function handle(path, opts) {
+    opts = opts || {}
+    const method = String(opts.method || 'GET').toUpperCase()
+    const now = nowSec()
+    const qIdx = path.indexOf('?')
+    const pure = qIdx >= 0 ? path.slice(0, qIdx) : path
+    const query = qIdx >= 0 ? path.slice(qIdx + 1) : ''
+    const db = load()
+
+    if (pure === '/api/login' && method === 'POST') {
+      const b = body(opts)
+      const user = String(b.user || '').trim()
+      const pass = String(b.pass || '')
+      if (user.toLowerCase() !== String(db.auth.user).toLowerCase() || pass !== db.auth.pass) {
+        err(401, 'Sai tài khoản hoặc mật khẩu')
+      }
+      const token = 'demo-' + Array.from(rnd(16)).map((x) => x.toString(16).padStart(2, '0')).join('')
+      tokens[token] = Date.now() + TOK_TTL
+      saveToks(tokens)
+      return { token, user: db.auth.user, expiresAt: tokens[token] }
+    }
+
+    if (pure === '/api/state' && method === 'GET') {
+      auth(opts)
+      return { keys: view(db, now), stats: stats(db, now), serverTime: now }
+    }
+
+    if (pure === '/api/keys' && method === 'POST') {
+      auth(opts)
+      const b = body(opts)
+      const plan = DUR[b.plan] !== undefined ? b.plan : '1d'
+      let qty = Math.floor(Number(b.qty) || 1)
+      if (qty < 1) qty = 1
+      if (qty > 200) qty = 200
+      const note = String(b.note || '').slice(0, 80)
+      const made = []
+      for (let i = 0; i < qty; i++) {
+        let key = genKey()
+        while (db.keys.some((k) => k.key === key)) key = genKey()
+        const rec = { key, plan, note, hwid: '', started: 0, status: 'active', createdAt: now + i }
+        db.keys.push(rec)
+        made.push({ key, plan, note })
+      }
+      save(db)
+      return { keys: made }
+    }
+
+    const mKey = pure.match(/^\/api\/keys\/(.+)$/)
+    if (mKey) {
+      auth(opts)
+      const key = decodeURIComponent(mKey[1])
+      const rec = db.keys.find((k) => k.key === key)
+      if (!rec) err(404, 'Không tìm thấy key')
+      if (method === 'PATCH') {
+        const b = body(opts)
+        if (b.resetDevice) { rec.hwid = ''; rec.started = 0 }
+        if (b.status === 'revoked' || b.status === 'active') rec.status = b.status
+        if (b.note !== undefined) rec.note = String(b.note).slice(0, 80)
+        save(db)
+        return { ok: true }
+      }
+      if (method === 'DELETE') {
+        db.keys = db.keys.filter((k) => k.key !== key)
+        save(db)
+        return { ok: true, removed: 1 }
+      }
+    }
+
+    if (pure === '/api/history' && method === 'DELETE') {
+      auth(opts)
+      const before = db.keys.length
+      db.keys = db.keys.filter((k) => {
+        const st = info(k, now).state
+        return st !== 'expired' && st !== 'revoked'
+      })
+      const removed = before - db.keys.length
+      save(db)
+      return { ok: true, removed }
+    }
+
+    if (pure === '/api/password' && method === 'POST') {
+      auth(opts)
+      const b = body(opts)
+      if (String(b.current || '') !== db.auth.pass) err(400, 'Mật khẩu hiện tại không đúng')
+      const next = String(b.next || '')
+      if (next.length < 4) err(400, 'Mật khẩu mới quá ngắn (>= 4 ký tự)')
+      db.auth.pass = next
+      save(db)
+      return { ok: true }
+    }
+
+    err(404, 'Không hỗ trợ: ' + method + ' ' + pure)
+  }
+
+  const DEMO = {
+    _on: false,
+    active() { return this._on },
+    enable(force) {
+      if (force) { this._on = true; return true }
+      if (this._on) return true
+      try {
+        const p = root.location ? root.location.protocol : ''
+        const s = root.location ? String(root.location.search || '') : ''
+        if (p === 'file:' || /(?:^|[?&])demo=1/.test(s)) { this._on = true; return true }
+      } catch (e) {}
+      return false
+    },
+    handle,
+    reset() { try { LS.removeItem(DBKEY); LS.removeItem(TOKKEY) } catch (e) {} },
+    _db: load,
+    _info: info,
+    _genKey: genKey,
+  }
+
+  root.NDUC_DEMO = DEMO
+  if (typeof module !== 'undefined' && module.exports) module.exports = DEMO
+})(typeof window !== 'undefined' ? window : globalThis)
+
+</script>
+<script>
+const $ = (s) => document.querySelector(s)
+const PLANS = { '1h': '1 Giờ', '1d': '1 Ngày', '7d': '7 Ngày', '30d': '1 Tháng', life: 'Vĩnh Viễn' }
+const state = { token: localStorage.getItem('nduc_tok') || '', plan: '1d', keys: [], filter: 'all', q: '' }
+
+function toast(msg, err) {
+  const t = $('#toast')
+  t.textContent = msg
+  t.className = 'toast on' + (err ? ' err' : '')
+  clearTimeout(toast._t)
+  toast._t = setTimeout(() => (t.className = 'toast'), 2600)
 }
 
 async function api(path, opts = {}) {
-  const headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
-  if (token) headers['Authorization'] = token;
-  const res = await fetch(API + path, { method: opts.method || 'GET', headers, body: opts.body ? JSON.stringify(opts.body) : undefined });
-  const txt = await res.text();
-  let data = null;
-  try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = { raw: txt }; }
+  const demo = window.NDUC_DEMO
+  if (demo && demo.active()) {
+    await new Promise((r) => setTimeout(r, 120))
+    try {
+      return demo.handle(path, opts)
+    } catch (e) {
+      if (e.status === 401 && state.token) { state.token = ''; localStorage.removeItem('nduc_tok'); showLogin() }
+      throw e
+    }
+  }
+  const res = await fetch(path, {
+    ...opts,
+    headers: {
+      'Content-Type': 'application/json',
+      ...(state.token ? { Authorization: 'Bearer ' + state.token } : {}),
+      ...(opts.headers || {}),
+    },
+  })
+  const data = await res.json().catch(() => ({}))
   if (!res.ok) {
-    const msg = (data && (data.message || data.error)) || ('Lỗi ' + res.status);
-    const err = new Error(msg);
-    err.status = res.status;
-    err.data = data;
-    throw err;
+    if (res.status === 401 && state.token) { state.token = ''; localStorage.removeItem('nduc_tok'); showLogin() }
+    throw new Error(data.error || 'Lỗi kết nối')
   }
-  return data;
+  return data
 }
 
-/* ---------- auth ---------- */
-document.querySelectorAll('[data-auth]').forEach((el) => {
-  el.onclick = () => {
-    document.querySelectorAll('[data-auth]').forEach((x) => x.classList.remove('on'));
-    el.classList.add('on');
-    const isLogin = el.dataset.auth === 'login';
-    $('paneLogin').classList.toggle('hidden', !isLogin);
-    $('paneSetup').classList.toggle('hidden', isLogin);
-  };
-});
-
-$('btnLogin').onclick = async () => {
-  const identity = $('lgUser').value.trim();
-  const password = $('lgPass').value;
-  if (!identity || !password) return toast('Nhập đủ tài khoản và mật khẩu');
-  try {
-    const r = await api('/api/collections/panelusers/auth-with-password', { method: 'POST', body: { identity, password } });
-    token = r.token;
-    localStorage.setItem(LS_TOKEN, token);
-    localStorage.setItem(LS_USER, identity);
-    enterApp();
-  } catch (e) {
-    toast(e.status === 400 || e.status === 401 ? 'Sai tài khoản hoặc mật khẩu' : e.message);
-  }
-};
-
-$('btnSetup').onclick = async () => {
-  const username = $('stUser').value.trim();
-  const email = $('stEmail').value.trim();
-  const password = $('stPass').value;
-  const setupKey = $('stKey').value.trim();
-  if (!username || !email || password.length < 8 || !setupKey) return toast('Nhập đủ thông tin (mật khẩu từ 8 ký tự)');
-  try {
-    await api('/api/collections/panelusers/records', {
-      method: 'POST',
-      body: { username, email, password, passwordConfirm: password, name: username, setup_key: setupKey },
-    });
-    toast('Đã tạo tài khoản, đang đăng nhập…');
-    const r = await api('/api/collections/panelusers/auth-with-password', { method: 'POST', body: { identity: email, password } });
-    token = r.token;
-    localStorage.setItem(LS_TOKEN, token);
-    localStorage.setItem(LS_USER, email);
-    enterApp();
-  } catch (e) {
-    toast(e.message);
-  }
-};
-
-$('btnLogout').onclick = () => {
-  token = '';
-  localStorage.removeItem(LS_TOKEN);
-  $('viewApp').classList.add('hidden');
-  $('viewAuth').classList.remove('hidden');
-  $('btnLogout').classList.add('hidden');
-};
-
-function enterApp() {
-  $('viewAuth').classList.add('hidden');
-  $('viewApp').classList.remove('hidden');
-  $('btnLogout').classList.remove('hidden');
-  $('whoami').textContent = localStorage.getItem(LS_USER) || 'admin';
-  updateApiPane();
-  loadKeys();
+function showLogin() {
+  $('#loginCard').classList.remove('hide')
+  $('#app').classList.add('hide')
+  $('#logoutBtn').classList.add('hide')
 }
 
-/* ---------- tabs ---------- */
-document.querySelectorAll('[data-view]').forEach((el) => {
-  el.onclick = () => {
-    document.querySelectorAll('[data-view]').forEach((x) => x.classList.remove('on'));
-    el.classList.add('on');
-    const v = el.dataset.view;
-    ['create', 'list', 'api', 'settings'].forEach((n) => {
-      const pane = $('pane' + n.charAt(0).toUpperCase() + n.slice(1));
-      if (pane) pane.classList.toggle('hidden', n !== v);
-    });
-    if (v === 'list') loadKeys();
-  };
-});
-
-/* ---------- keys ---------- */
-function genKey() {
-  const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-  let out = '';
-  const buf = new Uint8Array(32);
-  crypto.getRandomValues(buf);
-  for (let i = 0; i < 32; i++) out += A[buf[i] % A.length];
-  return out;
+function showApp() {
+  $('#loginCard').classList.add('hide')
+  $('#app').classList.remove('hide')
+  $('#logoutBtn').classList.remove('hide')
+  refresh()
 }
 
-$('btnCreate').onclick = async () => {
-  const plan = $('cPlan').value;
-  const qty = Math.min(Math.max(parseInt($('cQty').value || '1', 10), 1), 200);
-  const note = $('cNote').value.trim();
-  const btn = $('btnCreate');
-  btn.disabled = true;
-  btn.textContent = 'Đang tạo…';
-  const made = [];
+$('#loginBtn').onclick = async () => {
+  const btn = $('#loginBtn')
+  btn.disabled = true
   try {
-    for (let i = 0; i < qty; i++) {
-      const code = genKey();
-      const r = await api('/api/collections/licensekeys/records', {
-        method: 'POST',
-        body: {
-          username: code,
-          email: code.toLowerCase() + '@keys.local',
-          password: code,
-          passwordConfirm: code,
-          plan,
-          duration: PLANS[plan],
-          status: 'active',
-          hwid: '',
-          started_at: 0,
-          note: code + '|' + note + (qty > 1 ? ' #' + (i + 1) : ''),
-          uses: 0,
-          last_seen: 0,
-        },
-      });
-      made.push(code);
-    }
-    $('createdBox').classList.remove('hidden');
-    $('createdList').textContent = made.join('\n');
-    toast('Đã tạo ' + made.length + ' key (' + PLAN_LABEL[plan] + ')');
+    const out = await api('/api/login', { method: 'POST', body: JSON.stringify({ user: $('#lUser').value.trim(), pass: $('#lPass').value }) })
+    state.token = out.token
+    localStorage.setItem('nduc_tok', out.token)
+    toast('Đăng nhập thành công')
+    showApp()
   } catch (e) {
-    toast(e.message);
-    if (made.length) {
-      $('createdBox').classList.remove('hidden');
-      $('createdList').textContent = made.join('\n');
-    }
+    toast(e.message, true)
   } finally {
-    btn.disabled = false;
-    btn.textContent = 'Tạo key';
-    loadKeys();
-  }
-};
-
-$('btnCopyAll').onclick = async () => {
-  const txt = $('createdList').textContent;
-  try { await navigator.clipboard.writeText(txt); toast('Đã copy'); } catch (e) { toast('Copy thủ công giúp mình nhé'); }
-};
-
-async function loadKeys() {
-  if (!token) return;
-  try {
-    const r = await api('/api/collections/licensekeys/records?perPage=200&sort=-created&skipTotal=0');
-    keys = r.items || [];
-    renderTable();
-  } catch (e) {
-    if (e.status === 401 || e.status === 403) { $('btnLogout').click(); toast('Phiên hết hạn, đăng nhập lại'); return; }
-    toast(e.message);
+    btn.disabled = false
   }
 }
+$('#lPass').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#loginBtn').click() })
 
-$('btnReload').onclick = () => loadKeys();
-$('qSearch').oninput = () => renderTable();
+$('#logoutBtn').onclick = () => {
+  state.token = ''
+  localStorage.removeItem('nduc_tok')
+  showLogin()
+}
 
-function renderTable() {
-  const q = $('qSearch').value.trim().toLowerCase();
-  const list = keys.filter((k) => {
-    if (!q) return true;
-    return [keyOf(k), k.hwid, k.note, k.plan].join(' ').toLowerCase().indexOf(q) >= 0;
-  });
+// plans
+$('#plans').innerHTML = Object.entries(PLANS)
+  .map(([id, label]) => `<button class="plan${id === state.plan ? ' on' : ''}" data-p="${id}">${label}</button>`)
+  .join('')
+$('#plans').addEventListener('click', (e) => {
+  const b = e.target.closest('.plan'); if (!b) return
+  state.plan = b.dataset.p
+  document.querySelectorAll('.plan').forEach((el) => el.classList.toggle('on', el.dataset.p === state.plan))
+})
 
-  let active = 0, unused = 0, expired = 0, revoked = 0;
-  keys.forEach((k) => {
-    const s = stateOf(k);
-    if (s.cls === 'p-active') active++;
-    else if (s.cls === 'p-unused') unused++;
-    else if (s.cls === 'p-expired') expired++;
-    else revoked++;
-  });
-  $('sTotal').textContent = keys.length;
-  $('sActive').textContent = active;
-  $('sUnused').textContent = unused;
-  $('sExpired').textContent = expired;
+// tabs
+document.querySelectorAll('.tab').forEach((t) => {
+  t.onclick = () => {
+    document.querySelectorAll('.tab').forEach((x) => x.classList.toggle('on', x === t))
+    for (const id of ['keys', 'settings', 'api']) $('#tab-' + id).classList.toggle('hide', t.dataset.tab !== id)
+    if (t.dataset.tab === 'api') renderApiDoc()
+  }
+})
 
-  const tb = $('tbody');
+// filters
+$('#filterSel').onchange = (e) => { state.filter = e.target.value; renderKeys() }
+$('#search').oninput = (e) => { state.q = e.target.value.trim().toLowerCase(); renderKeys() }
+
+async function refresh() {
+  try {
+    const out = await api('/api/state')
+    state.keys = out.keys
+    const s = out.stats
+    $('#stats').innerHTML = [
+      ['Tổng key', s.total, ''], ['Đang dùng', s.active, 'a'],
+      ['Chưa kích hoạt', s.unused, 'u'], ['Hết hạn', s.expired, 'e'], ['Thu hồi', s.revoked, 'r'],
+    ].map(([l, v, c]) => `<div class="stat ${c}"><span>${l}</span><b>${v}</b></div>`).join('')
+    renderKeys()
+  } catch (e) { toast(e.message, true) }
+}
+
+function renderKeys() {
+  const list = state.keys.filter((k) => {
+    if (state.filter !== 'all' && k.info.state !== state.filter) return false
+    if (!state.q) return true
+    return k.key.toLowerCase().includes(state.q) || (k.hwid || '').toLowerCase().includes(state.q) || (k.note || '').toLowerCase().includes(state.q)
+  })
   if (!list.length) {
-    tb.innerHTML = '<tr><td colspan="6"><div class="empty">Không có key nào</div></td></tr>';
-    $('listInfo').textContent = '';
-    return;
+    $('#keyList').innerHTML = `<div class="empty">Chưa có key nào khớp.</div>`
+    return
   }
-
-  tb.innerHTML = list.map((k) => {
-    const s = stateOf(k);
-    const dev = k.hwid ? (k.hwid.length > 14 ? k.hwid.slice(0, 8) + '…' + k.hwid.slice(-4) : k.hwid) : '—';
-    const esc = (v) => String(v == null ? '' : v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-    return '<tr>' +
-      '<td><div class="key">' + esc(keyOf(k)) + '</div></td>' +
-      '<td>' + esc(PLAN_LABEL[k.plan] || k.plan) + '</td>' +
-      '<td><span class="pill ' + s.cls + '">' + s.label + '</span></td>' +
-      '<td class="muted" style="font-family:ui-monospace,Menlo,monospace;font-size:11px">' + esc(dev) + '</td>' +
-      '<td class="muted">' + esc(noteOf(k)) + '</td>' +
-      '<td style="text-align:right;white-space:nowrap">' +
-        '<button class="ghost mini" data-act="copy" data-id="' + esc(k.id) + '">Copy</button> ' +
-        (k.hwid ? '<button class="ok mini" data-act="reset" data-id="' + esc(k.id) + '">Reset máy</button> ' : '') +
-        (k.status === 'revoked'
-          ? '<button class="ok mini" data-act="open" data-id="' + esc(k.id) + '">Mở</button> '
-          : '<button class="danger mini" data-act="revoke" data-id="' + esc(k.id) + '">Thu hồi</button> ') +
-        '<button class="danger mini" data-act="del" data-id="' + esc(k.id) + '">Xoá</button>' +
-      '</td></tr>';
-  }).join('');
-
-  $('listInfo').textContent = list.length + '/' + keys.length + ' key';
-
-  tb.querySelectorAll('[data-act]').forEach((b) => {
-    b.onclick = () => doAction(b.dataset.act, b.dataset.id);
-  });
+  $('#keyList').innerHTML = list.map((k) => `
+    <div class="keyrow">
+      <div>
+        <div class="k-mono">${k.key}</div>
+        <div class="k-sub">
+          <span class="tag ${k.info.state}">${k.info.label}</span>
+          <span>${PLANS[k.plan] || k.plan}</span>
+          ${k.hwid ? `<span>HWID: ${k.hwid.slice(0, 22)}…</span>` : ''}
+          ${k.note ? `<span>· ${esc(k.note)}</span>` : ''}
+        </div>
+      </div>
+      <div class="acts">
+        <button class="mini" data-act="copy" data-key="${k.key}">Copy</button>
+        <button class="mini" data-act="reset" data-key="${k.key}">Reset thiết bị</button>
+        <button class="mini ${k.status === 'revoked' ? '' : 'danger'}" data-act="revoke" data-key="${k.key}">${k.status === 'revoked' ? 'Mở lại' : 'Thu hồi'}</button>
+        <button class="mini danger" data-act="del" data-key="${k.key}">Xoá</button>
+      </div>
+    </div>`).join('')
 }
 
-async function doAction(act, id) {
-  const k = keys.find((x) => x.id === id);
-  if (!k) return;
+function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])) }
+
+$('#keyList').addEventListener('click', async (e) => {
+  const b = e.target.closest('button[data-act]'); if (!b) return
+  const key = b.dataset.key
   try {
-    if (act === 'copy') {
-      await navigator.clipboard.writeText(keyOf(k));
-      toast('Đã copy key');
-      return;
+    if (b.dataset.act === 'copy') {
+      await navigator.clipboard.writeText(key).catch(() => {})
+      toast('Đã copy key')
+      return
     }
-    if (act === 'revoke') {
-      if (!confirm('Thu hồi key này? Script đang dùng sẽ bị đá ra ngay.')) return;
-      await api('/api/collections/licensekeys/records/' + id, { method: 'PATCH', body: { status: 'revoked' } });
-      toast('Đã thu hồi');
+    if (b.dataset.act === 'reset') {
+      if (!confirm('Reset thiết bị cho key này? Key sẽ khoá lại vào máy đầu tiên kích hoạt tiếp theo.')) return
+      await api('/api/keys/' + encodeURIComponent(key), { method: 'PATCH', body: JSON.stringify({ resetDevice: true }) })
+      toast('Đã reset thiết bị')
     }
-    if (act === 'open') {
-      await api('/api/collections/licensekeys/records/' + id, { method: 'PATCH', body: { status: 'active' } });
-      toast('Đã mở lại');
+    if (b.dataset.act === 'revoke') {
+      const row = state.keys.find((k) => k.key === key)
+      const status = row.status === 'revoked' ? 'active' : 'revoked'
+      await api('/api/keys/' + encodeURIComponent(key), { method: 'PATCH', body: JSON.stringify({ status }) })
+      toast(status === 'revoked' ? 'Đã thu hồi key' : 'Đã mở lại key')
     }
-    if (act === 'reset') {
-      if (!confirm('Reset thiết bị? Key về trạng thái chưa kích hoạt, máy kế tiếp nhập sẽ được khóa lại.')) return;
-      await api('/api/collections/licensekeys/records/' + id, { method: 'PATCH', body: { hwid: '', started_at: 0 } });
-      toast('Đã reset thiết bị');
+    if (b.dataset.act === 'del') {
+      if (!confirm('Xoá vĩnh viễn key này?')) return
+      await api('/api/keys/' + encodeURIComponent(key), { method: 'DELETE' })
+      toast('Đã xoá key')
     }
-    if (act === 'del') {
-      if (!confirm('Xoá hẳn key này?')) return;
-      await api('/api/collections/licensekeys/records/' + id, { method: 'DELETE' });
-      toast('Đã xoá');
-    }
-    loadKeys();
-  } catch (e) {
-    toast(e.message);
-  }
-}
+    refresh()
+  } catch (err) { toast(err.message, true) }
+})
 
-/* ---------- api pane ---------- */
-function updateApiPane() {
-  $('apiLine').textContent = '_G.NDUC_KEY_SERVER = "' + API + '"';
-}
-
-$('btnCopyApi').onclick = async () => {
-  try { await navigator.clipboard.writeText('_G.NDUC_KEY_SERVER = "' + API + '"'); toast('Đã copy'); } catch (e) { toast('Copy thủ công giúp mình nhé'); }
-};
-
-$('btnTestApi').onclick = async () => {
+$('#clearHistoryBtn').onclick = async () => {
+  if (!confirm('Xoá lịch sử key? Các key đã hết hạn / đã thu hồi sẽ bị xoá vĩnh viễn khỏi danh sách.')) return
   try {
-    const r = await fetch(API + '/api/collections/licensekeys/auth-with-password', {
+    const out = await api('/api/history?scope=history', { method: 'DELETE' })
+    toast(out.removed ? `Đã xoá ${out.removed} key khỏi lịch sử` : 'Không có key nào cần xoá')
+    refresh()
+  } catch (e) { toast(e.message, true) }
+}
+
+$('#createBtn').onclick = async () => {
+  const btn = $('#createBtn')
+  btn.disabled = true
+  try {
+    const out = await api('/api/keys', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ identity: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@keys.local', password: 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' }),
-    });
-    const j = await r.json();
-    toast(r.status === 400 && j && j.status === 400 ? 'Server hoạt động, sẵn sàng nhận key' : 'Server phản hồi: ' + r.status);
-  } catch (e) {
-    toast('Không gọi được server');
-  }
-};
-
-/* ---------- password ---------- */
-$('btnPass').onclick = async () => {
-  const oldPw = $('pwOld').value, newPw = $('pwNew').value;
-  if (newPw.length < 8) return toast('Mật khẩu mới từ 8 ký tự');
-  try {
-    const me = await fetch(API + '/api/collections/panelusers/auth-with-password', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ identity: localStorage.getItem(LS_USER), password: oldPw }),
-    });
-    if (!me.ok) return toast('Mật khẩu hiện tại không đúng');
-    const auth = await me.json();
-    await api('/api/collections/panelusers/records/' + auth.record.id, {
-      method: 'PATCH',
-      body: { oldPassword: oldPw, password: newPw, passwordConfirm: newPw },
-    });
-    toast('Đã đổi mật khẩu');
-    $('pwOld').value = ''; $('pwNew').value = '';
-  } catch (e) {
-    toast(e.message);
-  }
-};
-
-/* ---------- boot ---------- */
-if (token) {
-  enterApp();
+      body: JSON.stringify({ plan: state.plan, qty: Number($('#qty').value) || 1, note: $('#note').value.trim() }),
+    })
+    $('#createdBox').classList.remove('hide')
+    $('#createdKeys').textContent = out.keys.map((k) => k.key).join('\n')
+    toast(`Đã tạo ${out.keys.length} key`)
+    refresh()
+  } catch (e) { toast(e.message, true) } finally { btn.disabled = false }
 }
+
+$('#copyAll').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($('#createdKeys').textContent)
+    toast('Đã copy toàn bộ key')
+  } catch { toast('Trình duyệt chặn copy, giữ tay để chọn', true) }
+}
+
+// settings
+$('#pwBtn').onclick = async () => {
+  try {
+    await api('/api/password', { method: 'POST', body: JSON.stringify({ current: $('#pwCur').value, next: $('#pwNew').value }) })
+    toast('Đã đổi mật khẩu')
+    $('#pwCur').value = ''; $('#pwNew').value = ''
+  } catch (e) { toast(e.message, true) }
+}
+
+function renderApiDoc() {
+  $('#apiCode').textContent =
+    `POST ${location.origin}/auth\n{"step":"init","licenseKey":"…","hardwareIdentifier":"…","clientNonce":"…"}\n\n` +
+    `POST ${location.origin}/auth\n{"step":"start","sessionIdentifier":"…","accessToken":"…","challenge":"…","clientNonce":"…","hardwareIdentifier":"…"}`
+}
+
+// boot
+if (window.NDUC_DEMO) window.NDUC_DEMO.enable()
+if (window.NDUC_DEMO && window.NDUC_DEMO.active()) {
+  const pill = document.querySelector('.pill')
+  if (pill) pill.innerHTML = '<span class="dot"></span><span>chế độ web tĩnh</span>'
+}
+$('#lUser').value = 'Nduc@Zwick.local'
+if (state.token) showApp(); else showLogin()
 </script>
 </body>
 </html>
